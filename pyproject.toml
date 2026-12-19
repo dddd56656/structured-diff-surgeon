@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "structured-diff-surgeon"
+version = "0.1.0"
+description = "Semantic diff & noise cleanup surgeon for long documents, Markdown, JSON, and SQL DDL (pure Python stdlib)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "苏炜炜" },
+]
+keywords = ["diff", "markdown", "json", "rfc6902", "sql-ddl", "document-cleaning", "semantic-diff"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = []
+
+[project.scripts]
+diffsurgeon = "diffsurgeon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["diffsurgeon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
